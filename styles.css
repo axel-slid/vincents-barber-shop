@@ -247,40 +247,85 @@ h3 {
 
 .services {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 0;
   max-width: 1080px;
   margin: 0 auto;
   padding: 36px 24px 76px;
 }
 
-.service-card {
-  border: 1px solid rgba(16, 16, 16, 0.14);
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+  border-top: 1px solid rgba(16, 16, 16, 0.12);
   background: #fff;
-  padding: clamp(22px, 3vw, 34px);
-  box-shadow: 0 18px 48px rgba(16, 16, 16, 0.08);
+  padding: 28px 0;
 }
 
-.service-card h3 {
+.service-row:last-child {
+  border-bottom: 1px solid rgba(16, 16, 16, 0.12);
+}
+
+.service-row h3 {
   margin: 0;
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.service-booking {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: right;
+}
+
+.service-booking div {
+  display: grid;
+  gap: 4px;
+}
+
+.price {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.duration {
+  color: #8c8c8c;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.service-booking a {
+  display: inline-flex;
+  min-width: 70px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #438bad;
+  color: #fff;
+  font-size: 22px;
+}
+
+.service-group-title {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid rgba(16, 16, 16, 0.12);
+  padding: 36px 0 30px;
+}
+
+.service-group-title span {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.service-group-title h3 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 46px);
   line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.service-card p {
-  margin: 14px 0 0;
-  color: #4b4038;
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-.service-meta {
-  margin: 0 0 12px;
-  color: var(--copper);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 .photo-grid {
@@ -429,11 +474,24 @@ cite {
     letter-spacing: 0.12em;
   }
 
-  .services,
   .photo-grid,
   .reviews,
   .find-us,
   .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .service-booking {
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .service-group-title {
     grid-template-columns: 1fr;
   }
 
